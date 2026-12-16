@@ -1,18 +1,24 @@
 class Solution {
     public int findNumbers(int[] nums) {
-        int even = 0 ;
-        for(int i = 0 ;i < nums.length ;i++){
-            if(check(nums[i])%2==0){
-                even++;
+        int count = 0;
+        for(int i = 0 ; i < nums.length ;i++){
+            if(helper(nums[i])){
+                count ++;
             }
+
         }
-        return even ;
+        return count ;
     }
-    private int check( int n){
+    private boolean helper(int var ){
         int count = 0 ;
-        while(n != 0){
+        while(var != 0){
+            var /=10;
             count ++;
-            n /=10;
-        }return count ;
+        }
+        if(count % 2 == 0){
+            return true;
+        }
+        return false;
+
     }
 }
