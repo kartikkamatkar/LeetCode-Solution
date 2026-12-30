@@ -1,33 +1,28 @@
 class Solution {
     public int trap(int[] nums) {
-        int water = 0;
-        int lhigh = 0;
-        int rhigh = 0;
         int l = 0;
-        int r = nums.length - 1;
+        int w = 0;
+        int r = nums.length-1;
+        int lh = 0;
+        int rh = 0;
         while (l < r) {
-            if (nums[l] <= nums[r]) {
-                {
-                    if (nums[l] > lhigh) {
-                        lhigh = Math.max(lhigh, nums[l]);
-                    }
-                    else{
-                        water += lhigh - nums[l];
-                    }
-                    l++;
+            if (nums[l] < nums[r]) {
+                lh = Math.max(nums[l], lh);
+                if (lh > nums[l]) {
+                    w += lh - nums[l];
+                 
                 }
-            }
-             else {
-                if(nums[r]> rhigh){
-                    rhigh = Math.max(rhigh , nums[r]);
-                }
-                else{
-                    water += rhigh - nums[r];
+                   l++;
+            } else {
+                rh = Math.max(nums[r], rh);
+                if (rh > nums[r]) {
+                    
+                    w +=rh - nums[r];
                 }
                 r--;
-            }
 
+            }
         }
-        return water;
+        return w;
     }
 }
